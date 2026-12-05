@@ -137,21 +137,24 @@ import os
 import re
 import sys
 
-DEFAULT_ROOTS = (
+# Root of the mapping-squad project on the host; its data/ holds the game-data dumps.
+MAPPING_SQUAD_HOME = os.environ.get("MAPPING_SQUAD_HOME", "~/projects/mapping-squad")
+
+DEFAULT_ROOTS = tuple(f"{MAPPING_SQUAD_HOME}/data/squad-client-extract/{name}" for name in (
     # SquadExtract dumps of the client paks (build 26234431): the Blueprints dumped with Kismet
     # bytecode (the RMB divisors and the Focus factor), the meshes, skeletons and yaw-to-pitch curves.
-    "~/data/squad-client-extract/vdump",
-    "~/data/squad-client-extract/dump",
-    "~/data/squad-client-extract/vdump2",
-    "~/data/squad-client-extract/vdump3",
-    "~/data/squad-client-extract/vdump4",
-    "~/data/squad-client-extract/vdump6",
-    "~/data/squad-client-extract/vdump7",
-    "~/data/squad-client-extract/vdump10",
-    "~/data/squad-client-extract/vdump20",
-    "~/data/squad-client-extract/vdump21",
-    "~/data/squad-client-extract/vdump22",
-)
+    "vdump",
+    "dump",
+    "vdump2",
+    "vdump3",
+    "vdump4",
+    "vdump6",
+    "vdump7",
+    "vdump10",
+    "vdump20",
+    "vdump21",
+    "vdump22",
+))
 
 GENERATOR = "tools/game_weapons.py"
 

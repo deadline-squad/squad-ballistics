@@ -16,8 +16,8 @@ Every number has a source tag. **V** = verified: read in code or game data, or r
 | `T-aids`, `T-e2e` | `tests/test_marker_aids.py`, `tests/test_mark_end_to_end.py` (independent oracle `tests/flight.py`) |
 | `#6-n`, `#5`, `#8` | `deadline-squad/squad-ballistics` issue #6 research comment n of 6, issue #5, issue #8 |
 | `NR` | `/tmp/native/report.md` (decompiled server binary, build 26005357, addresses in the file) |
-| `GD` | game-data dumps: `/tmp/mech/ini/*` (input config), `/tmp/mech/vdump2/*` (vehicle blueprints), `~/data/squad-weapons/*` (weapon blueprints and `resolved.json`), `~/data/squad-extract/mortar-ui/*`, `/tmp/native/dis/*` (UI disassembly); decompiled input modifiers in `/tmp/aimwork/gamedata/gh/out/dec/` |
-| `SC` | Deadline SquadCalc `~/agl/SquadCalc` (dev `cf636f7f8`, v45.15.0) |
+| `GD` | game-data dumps: `/tmp/mech/ini/*` (input config), `/tmp/mech/vdump2/*` (vehicle blueprints), `~/projects/mapping-squad/data/squad-weapons/*` (weapon blueprints and `resolved.json`), `~/projects/mapping-squad/data/squad-extract/mortar-ui/*`, `/tmp/native/dis/*` (UI disassembly); decompiled input modifiers in `/tmp/aimwork/gamedata/gh/out/dec/` |
+| `SC` | Deadline SquadCalc `~/projects/squadcalc/repo` (dev `cf636f7f8`, v45.15.0) |
 
 ## 1. The ten rules
 

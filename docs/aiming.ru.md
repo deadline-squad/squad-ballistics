@@ -16,8 +16,8 @@
 | `T-aids`, `T-e2e` | `tests/test_marker_aids.py`, `tests/test_mark_end_to_end.py` (независимый эталон `tests/flight.py`) |
 | `#6-n`, `#5`, `#8` | `deadline-squad/squad-ballistics`, issue #6, комментарий исследования n из 6, issue #5, issue #8 |
 | `NR` | `/tmp/native/report.md` (декомпилированный серверный бинарник, сборка 26005357, адреса в файле) |
-| `GD` | дампы игровых данных: `/tmp/mech/ini/*` (конфигурация ввода), `/tmp/mech/vdump2/*` (чертежи техники), `~/data/squad-weapons/*` (чертежи оружия и `resolved.json`), `~/data/squad-extract/mortar-ui/*`, `/tmp/native/dis/*` (дизассемблированный UI); декомпилированные модификаторы ввода в `/tmp/aimwork/gamedata/gh/out/dec/` |
-| `SC` | Deadline SquadCalc `~/agl/SquadCalc` (dev `cf636f7f8`, v45.15.0) |
+| `GD` | дампы игровых данных: `/tmp/mech/ini/*` (конфигурация ввода), `/tmp/mech/vdump2/*` (чертежи техники), `~/projects/mapping-squad/data/squad-weapons/*` (чертежи оружия и `resolved.json`), `~/projects/mapping-squad/data/squad-extract/mortar-ui/*`, `/tmp/native/dis/*` (дизассемблированный UI); декомпилированные модификаторы ввода в `/tmp/aimwork/gamedata/gh/out/dec/` |
+| `SC` | Deadline SquadCalc `~/projects/squadcalc/repo` (dev `cf636f7f8`, v45.15.0) |
 
 ## 1. Десять правил
 
