@@ -378,11 +378,15 @@ class Overlay(QWidget):
 
         self.info_text = ""
 
+        # Unmanaged (override-redirect) on X11: Mutter keeps a focused
+        # fullscreen game above managed on-top windows and clamps those to
+        # the work area, which hides the mark or moves and shrinks it.
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
             | Qt.WindowType.Tool
             | Qt.WindowType.WindowTransparentForInput
+            | Qt.WindowType.X11BypassWindowManagerHint
         )
 
         self.setAttribute(

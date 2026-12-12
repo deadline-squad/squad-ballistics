@@ -82,8 +82,11 @@ def test_the_overlay_is_a_click_through_frameless_window_on_top():
         Qt.WindowType.WindowStaysOnTopHint,
         Qt.WindowType.FramelessWindowHint,
         Qt.WindowType.Tool,
+        # A managed window stays under a focused fullscreen game on Mutter and
+        # is clamped to the work area; only an unmanaged one covers the game.
+        Qt.WindowType.X11BypassWindowManagerHint,
     ):
-        assert flags & flag, flag
+        assert flags & flag == flag, flag
 
     for attribute in (
         Qt.WidgetAttribute.WA_TranslucentBackground,
