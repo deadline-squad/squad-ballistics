@@ -287,6 +287,7 @@ def main_parts(monkeypatch, excepthook):
     monkeypatch.setattr(app, "install_signal_handlers", lambda application, window: None)
     monkeypatch.setattr(app, "configure_environment", lambda mode, probe=None: None)
     monkeypatch.setattr(app, "prefer_x11", lambda: None)
+    monkeypatch.setattr(app, "prefer_pipewire", lambda: None)
     monkeypatch.setattr(sys, "argv", ["app.py"])
     return lock
 
@@ -319,10 +320,13 @@ def test_a_second_start_says_so_and_exits_without_touching_the_settings(monkeypa
     monkeypatch.setattr(app, "QApplication", StubApp)
     monkeypatch.setattr(app, "acquire_instance_lock", lambda: None)
     monkeypatch.setattr(app, "read_config", lambda: pytest.fail("settings read"))
-    monkeypatch.setattr(app, "prefer_x11", lambda: None)
+    chosen = []
+    monkeypatch.setattr(app, "prefer_x11", lambda: chosen.append("x11"))
+    monkeypatch.setattr(app, "prefer_pipewire", lambda: chosen.append("pipewire"))
 
     assert app.main() == 0
     assert dialogs == [("information", app.tr("already_running"))]
+    assert chosen == ["x11", "pipewire"]
 
 
 def test_an_unreadable_settings_file_is_kept_and_reported(main_parts, monkeypatch, dialogs, tmp_path):

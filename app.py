@@ -48,6 +48,7 @@ import config  # noqa: E402
 from config import config_dir, make_private_dir, read_config  # noqa: E402
 from i18n import tr  # noqa: E402
 from utils import resource_path  # noqa: E402
+from screenfeed import prefer_pipewire  # noqa: E402
 from splash import SplashScreen  # noqa: E402
 
 from webmap import configure_environment, probe_gl_renderer  # noqa: E402
@@ -349,6 +350,7 @@ def main():
         return selftest()
 
     prefer_x11()
+    prefer_pipewire()
 
     lock = acquire_instance_lock()
 

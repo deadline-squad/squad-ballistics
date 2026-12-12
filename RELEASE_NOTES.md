@@ -1,3 +1,11 @@
+## Squad Ballistics 1.7.5
+
+Изменения с версии 1.6.2, последней выпущенной: всё из записи 1.7.4 ниже и два исправления. / Changes since 1.6.2, the last released version: everything in the 1.7.4 entry below and two fixes.
+
+### Исправлено / Fixed
+- **Wayland: прицел миномёта и компас читаются.** Обычный снимок экрана под XWayland чёрный, поэтому F7 не поворачивал миномёт на азимут и не доводил угол по прицелу. Теперь картинка берётся из захвата экрана рабочего стола (PipeWire); он один раз за запуск спрашивает, какой экран показать. / **Wayland: the mortar sight and the compass are read.** A plain screen grab is black under XWayland, so F7 neither turned the mortar to the bearing nor corrected the elevation by the sight. The picture now comes from the desktop's screen cast (PipeWire), which asks once per launch which screen to share.
+- **GNOME: оверлей остаётся над полноэкранной игрой** и занимает весь экран, а не только рабочую область. / **GNOME: the overlay stays above a focused fullscreen game** and covers the whole screen, not only the work area.
+
 ## Squad Ballistics 1.7.4
 
 Изменения с версии 1.6.2, последней выпущенной. Версии 1.6.3–1.7.3 не выпускались: их записи ниже — история разработки, а всё, что из них осталось в программе, описано здесь. / Changes since 1.6.2, the last released version. Versions 1.6.3–1.7.3 were never released: their entries below are development history, and everything of them still in the app is described here.

@@ -89,6 +89,7 @@ from keystate import KEY_A, KEY_D, KEY_LEFTSHIFT, KEY_S, KEY_W, system_key_reade
 from overlay import Overlay
 
 from compassreader import DigitReader
+from screenfeed import screen_feed
 from sightlay import MAX_MOVES, BEARING, CompassReader, ScreenSight, SightLayer, read_sight
 
 from sightreader import LabelTemplates
@@ -265,7 +266,9 @@ class MainWindow(QMainWindow):
         # Mortar sight on the screen: digit pictures (made on first use),
         # the grabber, and the lay on the sight (with the key injectors).
         self.sight_templates = None
-        self.screen_sight = ScreenSight(self.overlay)
+        # On Wayland the screen is read through a screen cast, not grabbed
+        self.screen_feed = screen_feed(QGuiApplication.platformName(), parent=self)
+        self.screen_sight = ScreenSight(self.overlay, self.screen_feed)
         self.sight_layer = None
 
         # The lay's first part for a map target: the bearing on the HUD
@@ -2110,6 +2113,14 @@ class MainWindow(QMainWindow):
             for layer in (self.bearing_layer, self.sight_layer)
         )
 
+    def set_sight_reader(self, checked):
+        """The "read the sight" setting was switched: off also ends the
+        screen cast."""
+        if not checked and self.screen_feed is not None:
+            self.screen_feed.stop()
+
+        self.update_sight_watch()
+
     def update_sight_watch(self):
         """Read the sight periodically while a mortar is selected and no
         lay is running (a lay reads the screen itself)."""
@@ -2806,7 +2817,7 @@ class MainWindow(QMainWindow):
             layout,
             tr("s_sight_reader"),
             "sight_reader",
-            lambda _checked: self.update_sight_watch()
+            self.set_sight_reader
         )
 
         sight_hint = label(tr("s_sight_reader_hint"), "small")

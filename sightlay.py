@@ -210,10 +210,37 @@ class Sight:
 
 class ScreenSight:
     """Grabs the scale region of the picture the overlay covers (the game's
-    window, or the screen) around its centre (not the aligned crosshair)."""
+    window, or the screen) around its centre (not the aligned crosshair).
 
-    def __init__(self, overlay):
+    `feed` is where the screen's picture comes from when `grabWindow` has
+    none (a `screenfeed.ScreenFeed` on Wayland).
+    """
+
+    def __init__(self, overlay, feed=None):
         self.overlay = overlay
+        self.feed = feed
+
+    def grab_pixels(self, screen, x, y, width, height):
+        """The part of `screen` at (x, y) in its logical pixels as a QImage,
+        or None without a picture of it."""
+        if self.feed is None:
+            return screen.grabWindow(0, x, y, width, height).toImage()
+
+        frame = self.feed.latest()
+
+        if frame is None:
+            return None
+
+        size = screen.geometry()
+        ratio = frame.width() / size.width()
+
+        # Another screen than the overlay's was shared with the cast
+        if abs(frame.height() - size.height() * ratio) > 1:
+            return None
+
+        return frame.copy(
+            round(x * ratio), round(y * ratio), round(width * ratio), round(height * ratio)
+        )
 
     def region(self):
         """(left, top, right, bottom) of the grab in the logical pixels of the
@@ -247,11 +274,11 @@ class ScreenSight:
 
         left, top, right, bottom = region
         origin_x, origin_y = self.overlay.origin_on_screen()
-        image = screen.grabWindow(
-            0, origin_x + left, origin_y + top, right - left, bottom - top
-        ).toImage()
+        image = self.grab_pixels(
+            screen, origin_x + left, origin_y + top, right - left, bottom - top
+        )
 
-        if image.isNull() or image.width() == 0:
+        if image is None or image.isNull() or image.width() == 0:
             return None
 
         return image
@@ -305,11 +332,11 @@ class ScreenSight:
 
         left, top, right, bottom = region
         origin_x, origin_y = self.overlay.origin_on_screen()
-        image = screen.grabWindow(
-            0, origin_x + left, origin_y + top, right - left, bottom - top
-        ).toImage()
+        image = self.grab_pixels(
+            screen, origin_x + left, origin_y + top, right - left, bottom - top
+        )
 
-        if image.isNull() or image.width() == 0:
+        if image is None or image.isNull() or image.width() == 0:
             return None
 
         ratio = image.width() / (right - left)

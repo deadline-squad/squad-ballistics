@@ -2,6 +2,8 @@ import math
 import os
 import shutil
 
+from types import SimpleNamespace
+
 import pytest
 
 from PyQt6.QtWidgets import QApplication, QLabel, QPushButton
@@ -1236,9 +1238,14 @@ def test_mortar_sight_reading_on_the_overlay(window, monkeypatch):
     window.watch_sight()
     assert "1043.4" not in window.overlay.info_text
 
-    # Turned off, or another weapon: not read
+    # Turned off, or another weapon: not read, and the screen cast ends
+    stopped = []
+    monkeypatch.setattr(
+        window, "screen_feed", SimpleNamespace(stop=lambda: stopped.append(True))
+    )
     window.controls["sight_reader"].toggled.emit(False)
     assert not window.sight_timer.isActive()
+    assert stopped == [True]
     window.controls["sight_reader"].toggled.emit(True)
     assert window.sight_timer.isActive()
     window.select_weapon(AGS17)
